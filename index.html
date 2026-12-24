@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Palette gallery</title>
+<style>
+:root{--paper:#f7f6f1;--ink:#292e28;--sub:#565f55;--rule:#cccec4;--forest:#294c40;--card:#fffefa;font:16px/1.5 "Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}body{margin:0}button,input,a{font:inherit}button,a{touch-action:manipulation}button{color:inherit;cursor:pointer}a{color:var(--forest)}:focus-visible{outline:3px solid #956128;outline-offset:3px}[hidden]{display:none!important}
+header{border-bottom:1px solid var(--rule)}.wrap{max-width:1240px;margin:auto;padding:0 clamp(18px,5vw,72px)}.top,.tools,.brand,.filters,.meta,.sectionhead,.dialogbar{display:flex;align-items:center}.top{min-height:70px;justify-content:space-between;gap:12px}.brand{gap:11px;font-weight:650;letter-spacing:-.035em;color:var(--ink);text-decoration:none}.mark{width:25px;height:25px;background:conic-gradient(from 90deg,#385e50 0 25%,#90a79c 0 50%,#cc7054 0 75%,#f0be91 0);border-radius:50% 50% 3px 50%;transform:rotate(-15deg)}.tools{gap:8px}.btn,.chip,.search{border:1px solid var(--rule);background:var(--card);border-radius:7px}.btn{padding:7px 13px;font-weight:550;font-size:.86rem}.btn:hover,.chip:hover{border-color:var(--forest)}button:disabled{opacity:.55;cursor:wait}
+.hero{padding:clamp(30px,5.4vw,76px) 0 clamp(26px,4vw,55px);display:flex;align-items:center;justify-content:space-between;gap:30px}
+h1,h2,h3,p{margin:0}h1,h2,.cardtitle{font-family:Georgia,"Times New Roman",serif;font-weight:400}.hero h1,.detailtitle{font-size:clamp(2.8rem,6.5vw,5.6rem);letter-spacing:-.065em;line-height:1.02}.hero h1 em{font-weight:400;color:var(--forest)}.hero p,.lede{margin-top:15px;color:var(--sub);max-width:46ch}.deck{position:relative;width:200px;height:112px;margin-right:24px;flex:none}.slip{position:absolute;top:6px;left:65px;width:79px;height:106px;border:5px solid #fffefa;border-bottom-width:15px;border-radius:4px;box-shadow:0 2px 7px #252b232c;transform-origin:50% 95%}.slip:nth-child(1){transform:translateX(-25px) rotate(-27deg)}.slip:nth-child(2){transform:rotate(-6deg)}.slip:nth-child(3){transform:translateX(27px) rotate(16deg)}
+.toolbar{border-block:1px solid var(--rule);padding:13px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.filters{gap:4px;flex-wrap:wrap}.chip{border-color:transparent;background:none;padding:6px 13px;font-size:.9rem}.chip[aria-pressed=true]{background:var(--forest);color:white}.search{display:flex;align-items:center;padding:0 11px;color:var(--sub);gap:8px}.search input{min-width:0;width:clamp(120px,23vw,240px);border:0;padding:8px 0;background:none;color:var(--ink);font-size:.9rem}.search:focus-within{outline:2px solid var(--forest)}.search input:focus{outline:none}.glass{width:14px;height:14px;border:1.6px solid currentColor;border-radius:50%;position:relative;margin-right:3px}.glass:after{content:"";position:absolute;bottom:-3px;right:-4px;width:6px;height:1.5px;background:currentColor;transform:rotate(45deg)}
+.count,.meta,.hex,.stat,.token small{font: .78rem/1.45 Consolas,"Courier New",monospace}.count{margin:19px 0 12px;color:var(--sub)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;padding-bottom:48px}.card{display:block;background:var(--card);border:1px solid var(--rule);border-radius:11px;overflow:hidden;text-decoration:none;color:inherit;transition:border-color .15s,box-shadow .15s}.card:hover,.card:focus-visible{border-color:#798c7d;box-shadow:0 4px 12px #2d3a2814}.bands{display:flex;min-height:clamp(102px,10.6vw,156px)}.band{flex:1;min-width:0;padding:8px 3px;display:flex;align-items:flex-end;justify-content:center}.hex{font-size:clamp(.58rem,.85vw,.76rem)}.cardinfo{padding:18px 20px 19px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:7px 16px}.cardtitle{font-size:clamp(1.45rem,2.5vw,2.15rem);letter-spacing:-.045em;line-height:1.15;overflow-wrap:anywhere}.meta{gap:8px;color:var(--sub);flex-wrap:wrap}.arrow{grid-row:span 2;width:32px;height:32px;border:1px solid var(--rule);border-radius:50%;display:grid;place-items:center;font-size:1.15rem}
+.empty{grid-column:1/-1;padding:36px 22px;border:1px dashed #a9b1a3;border-radius:9px;text-align:center;color:var(--sub)}.empty .btn{display:block;margin:14px auto 0}.notice{color:#7b3c26;white-space:pre-line;margin:14px 0}.back{display:inline-block;margin:25px 0 23px}.detailtitle{font-size:clamp(2.6rem,5vw,4.5rem);overflow-wrap:anywhere}.stat{color:var(--sub);margin:12px 0 25px}.sectionhead{justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--rule);padding-top:20px;margin:25px 0 15px}.sectionhead h2{font-size:1.72rem;letter-spacing:-.035em}.sectionhead a{font-size:.88rem}.tokens{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px}.token{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--rule);border-radius:7px;text-align:left;padding:10px;min-width:0}.token:hover,.shot:hover{border-color:var(--forest)}.dot{width:33px;height:38px;border-radius:4px;box-shadow:inset 0 0 0 1px #0002;flex:none}.token strong{font-size:.86rem;font-weight:600;display:block;overflow-wrap:anywhere}.token small{color:var(--sub)}.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:14px;padding-bottom:48px}.shot{padding:0;overflow:hidden;border:1px solid var(--rule);background:var(--card);border-radius:8px;text-align:left}.shot img{width:100%;height:150px;display:block;object-fit:contain;background:#e9e9e1;padding:7px}.shot span{display:block;padding:10px 13px;font-weight:550}
+dialog{max-width:min(1100px,96vw);width:max-content;border:1px solid var(--rule);border-radius:9px;padding:0;background:var(--paper);color:var(--ink)}dialog::backdrop{background:#151d18c9}.dialogbar{padding:10px 14px;justify-content:space-between;gap:14px}.dialogbar h2{font-size:1.27rem}.dialogbar .tools{flex-wrap:wrap}dialog img{display:block;max-width:100%;width:auto;max-height:76vh;object-fit:contain;margin:auto}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--forest);color:white;border-radius:8px;padding:9px 16px;box-shadow:0 3px 10px #0002}.toast:empty{display:none}
+@media(max-width:680px){.grid{grid-template-columns:1fr;gap:15px}.deck{transform:scale(.68);transform-origin:right center;width:118px;margin:0 15px 0 -28px}.slip{left:22px}.hero{gap:12px}.bands{min-height:115px}.hex{font-size:.69rem}.top{min-height:58px}.btn{padding:7px 9px}.cardinfo{padding:14px 16px}.dialogbar{align-items:flex-start;flex-wrap:wrap}}
+@media(max-width:460px){.deck{display:none}.toolbar{align-items:stretch}.search,.search input{width:100%}.wrap{padding-inline:16px}.brand{gap:7px}.top .tools{gap:5px}.tokens{grid-template-columns:repeat(2,minmax(0,1fr))}.token{padding:7px;gap:6px}.dot{width:23px}.dialogbar .tools{gap:4px}}
+</style></head>
+<body>
+<header><div class="wrap top"><a href="#" class="brand"><span class="mark" aria-hidden="true"></span>Palette Library</a><div class="tools"><button id="open" class="btn">Open folder</button><button id="refresh" class="btn" hidden>Refresh</button></div></div></header>
+<main class="wrap">
+<p id="notice" class="notice" role="status" hidden></p>
+<section id="browse"><div class="hero"><div><h1 tabindex="-1">Palette <em>gallery</em></h1><p>Browse color roles, copy hex values, and explore each palette in use.</p></div><div id="deck" class="deck" aria-hidden="true" hidden></div></div>
+<div class="toolbar" id="toolbar" hidden><div class="filters" id="filters" aria-label="Filter by variant" role="group"></div><label class="search"><span class="glass" aria-hidden="true"></span><input type="search" id="search" aria-label="Search palettes by name, role, or hex" placeholder="Search name, role, or hex"></label></div>
+<p id="count" class="count" aria-live="polite"></p><div class="grid" id="cards"></div></section>
+<section id="detail" hidden></section>
+</main>
+<dialog id="viewer" aria-labelledby="shotname"><div class="dialogbar"><h2 id="shotname"></h2><div class="tools"><button class="btn" id="prev">Previous</button><button class="btn" id="next">Next</button><button class="btn" id="close" autofocus>Close</button></div></div><img id="fullshot" alt=""></dialog>
+<div class="toast" id="toast" role="status"></div><input type="file" id="files" webkitdirectory multiple hidden>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const imageFile = /\.(png|jpe?g|webp|gif|avif)$/i;
+const rgbHex = /^#[\da-f]{6}$/i;
+const state = {palettes: [], variant: "", source: "", handle: null, urls: [], busy: false};
+const viewer = $("viewer");
+let viewed, shotIndex, lastId, galleryScroll = 0, toastTimer;
+function el(tag, cls, content) {
+  const node = document.createElement(tag);
+  if (cls) node.className = cls;
+  if (content !== undefined) node.textContent = content;
+  return node;
+}
+function button(label, cls, action) {
+  const node = el("button", cls, label);
+  node.onclick = action;
+  return node;
+}
+function titleCase(value) {
+  return value.replace(/([a-z\d])([A-Z])/g, "$1 $2").replace(/[_-]+/g, " ").replace(/^./, c => c.toUpperCase());
+}
+function plural(n, word) { return n + " " + word + (n === 1 ? "" : "s"); }
+function message(text) {
+  $("notice").textContent = text;
+  $("notice").hidden = !text;
+}
+function toast(text) {
+  clearTimeout(toastTimer);
+  $("toast").textContent = text;
+  toastTimer = setTimeout(() => $("toast").textContent = "", 2200);
+}
+function previewColors(colors) {
+  const keys = ["background", "border", "primary", "chartOutput", "text"];
+  return [...new Set([...keys.map(k => colors[k]).filter(Boolean), ...Object.values(colors)])].slice(0, 5);
+}
+function ink(hex) {
+  const channels = hex.slice(1).match(/../g).map(v => {
+    const n = parseInt(v, 16) / 255;
+    return n <= .04045 ? n / 12.92 : ((n + .055) / 1.055) ** 2.4;
+  });
+  return channels[0] * .2126 + channels[1] * .7152 + channels[2] * .0722 > .179 ? "black" : "white";
+}
+function applyCatalog(data) {
+  const warnings = [...data.warnings];
+  const palettes = [];
+  for (const item of data.palettes) {
+    const t = item.tokens;
+    if (!t || typeof t.name !== "string" || !t.name.trim() || !t.colors || typeof t.colors !== "object"
+        || Array.isArray(t.colors) || !Object.keys(t.colors).length ||
+        !Object.values(t.colors).every(v => typeof v === "string" && rgbHex.test(v))) {
+      warnings.push(item.id + " has invalid palette tokens. Check its name and six-digit hex values.");
+      continue;
+    }
+    const variant = String(t.variant || "Unspecified").trim().toLowerCase();
+    const rank = s => /^overview\./i.test(s.name) ? 0 : /^weekly-chart\./i.test(s.name) ? 1 : 2;
+    item.examples.sort((a,b) => rank(a) - rank(b) || a.name.localeCompare(b.name));
+    palettes.push({...item, name:t.name, colors:t.colors, variant});
+  }
+  state.palettes = palettes.sort((a,b) => a.name.localeCompare(b.name));
+  message(warnings.join("\n"));
+  $("toolbar").hidden = false;
+  const refresh = $("refresh");
+  refresh.hidden = false;
+  refresh.textContent = state.source === "files" ? "Reselect folder" : "Refresh";
+  refresh.title = state.source === "server" ? "Rescan the palette library and clear filters" :
+    "Rescan the selected folder and clear filters";
+  const variants = [...new Set(palettes.map(p => p.variant))].sort();
+  if (!variants.includes(state.variant)) state.variant = "";
+  $("filters").replaceChildren(...["", ...variants].map(v => {
+    const b = button(v ? titleCase(v) : "All palettes", "chip", () => {
+      state.variant = v;
+      renderCards();
+    });
+    b.dataset.variant = v;
+    return b;
+  }));
+  const chips = palettes.map(p => p.colors.primary || Object.values(p.colors)[0]);
+  $("deck").replaceChildren(...[...new Set(chips)].slice(0, 3).map(color => {
+    const node = el("span", "slip");
+    node.style.background = color;
+    return node;
+  }));
+  $("deck").hidden = !chips.length;
+  renderCards();
+  route(false);
+}
+function renderCards() {
+  const q = $("search").value.trim().toLowerCase();
+  const matches = state.palettes.filter(p => (!state.variant || p.variant === state.variant) &&
+    [p.id,p.name,p.tokens.source,p.variant,...Object.keys(p.colors).map(titleCase),...Object.keys(p.colors),...Object.values(p.colors)]
+      .some(s => typeof s === "string" && s.toLowerCase().includes(q)));
+  for (const b of $("filters").children) b.setAttribute("aria-pressed", String(b.dataset.variant === state.variant));
+  $("count").textContent = matches.length === state.palettes.length ?
+    plural(matches.length, "palette") : matches.length + " of " + plural(state.palettes.length, "palette");
+  $("cards").replaceChildren(...matches.map(p => {
+    const link = el("a", "card");
+    link.href = "#" + encodeURIComponent(p.id);
+    link.setAttribute("aria-label", "Explore " + p.name);
+    link.dataset.id = p.id;
+    const bands = el("div", "bands");
+    for (const hex of previewColors(p.colors)) {
+      const band = el("div", "band");
+      band.style.backgroundColor = hex;
+      band.style.color = ink(hex);
+      band.append(el("span", "hex", hex));
+      bands.append(band);
+    }
+    const info = el("div", "cardinfo");
+    const arrow = el("span", "arrow", "↗");
+    arrow.setAttribute("aria-hidden", "true");
+    info.append(el("h2","cardtitle",p.name), arrow, el("div","meta",titleCase(p.variant) + " · " +
+      plural(Object.keys(p.colors).length,"color role") + " · " + plural(p.examples.length,"screenshot")));
+    link.append(bands,info);
+    return link;
+  }));
+  if (!matches.length) {
+    const empty = el("div","empty",state.palettes.length ? "No palettes match your search and filters." :
+      "No palettes found. Choose the library folder or its palettes folder.");
+    if (state.palettes.length) empty.append(button("Clear filters","btn",() => {
+      $("search").value = ""; state.variant = ""; renderCards(); $("search").focus();
+    }));
+    $("cards").append(empty);
+  }
+}
+async function copyHex(hex, label) {
+  try { await navigator.clipboard.writeText(hex); toast("Copied " + hex); }
+  catch {
+    const range = document.createRange();
+    range.selectNodeContents(label);
+    const selection = window.getSelection();
+    selection.removeAllRanges(); selection.addRange(range);
+    toast("Hex value selected. Use your copy shortcut.");
+  }
+}
+function shotLabel(shot) { return titleCase(shot.name.replace(/\.[^.]+$/, "")); }
+function setShot(i) {
+  shotIndex = (i + viewed.examples.length) % viewed.examples.length;
+  const shot = viewed.examples[shotIndex];
+  $("shotname").textContent = shotLabel(shot) + " · " + (shotIndex + 1) + " of " + viewed.examples.length;
+  $("fullshot").alt = viewed.name + " — " + shotLabel(shot);
+  $("fullshot").src = shot.url;
+  $("prev").hidden = $("next").hidden = viewed.examples.length < 2;
+}
+function showDetail(p) {
+  viewed = p;
+  const detail = $("detail");
+  const back = el("a","back","← All palettes");
+  back.href = "#";
+  const heading = el("h1","detailtitle",p.name);
+  heading.tabIndex = -1;
+  const stats = el("p","stat",titleCase(p.variant) + " · " + String(p.tokens.colorSpace || "sRGB") +
+    " · " + plural(Object.keys(p.colors).length,"color role"));
+  const headingRow = el("div","sectionhead");
+  headingRow.append(el("h2", "", "Color swatches"));
+  if (p.sheet) {
+    const sheet = el("a","","View swatch sheet ↗");
+    sheet.href = p.sheet; sheet.target = "_blank"; sheet.rel = "noopener";
+    headingRow.append(sheet);
+  }
+  const tokens = el("div","tokens");
+  for (const [role, hex] of Object.entries(p.colors)) {
+    const code = el("small","",hex);
+    const b = button("","token",() => copyHex(hex, code));
+    b.title = "Copy " + hex;
+    b.setAttribute("aria-label", "Copy " + role + " hex " + hex);
+    const dot = el("span","dot");
+    dot.style.backgroundColor = hex;
+    const label = el("span");
+    label.append(el("strong","",titleCase(role)),code);
+    b.append(dot,label); tokens.append(b);
+  }
+  const samples = el("div","sectionhead");
+  samples.append(el("h2","","Screenshots"),el("span","meta",plural(p.examples.length,"example")));
+  const shots = el("div","shots");
+  p.examples.forEach((shot,i) => {
+    const name = shotLabel(shot);
+    const b = button("","shot",() => { setShot(i); viewer.showModal(); });
+    const img = el("img");
+    img.src = shot.url; img.alt = ""; img.loading = "lazy";
+    b.setAttribute("aria-label","View " + name + " screenshot");
+    b.append(img,el("span","",name)); shots.append(b);
+  });
+  if (!p.examples.length) shots.append(el("p","lede","No screenshots in this palette’s examples folder yet."));
+  detail.replaceChildren(back,heading,stats,headingRow,tokens,samples,shots);
+}
+function route(navigate = true) {
+  let id = "";
+  try { id = decodeURIComponent(location.hash.slice(1)); } catch { /* Treat a malformed link as a missing palette. */ }
+  const p = state.palettes.find(item => item.id === id);
+  if (viewer.open) viewer.close();
+  if (p) {
+    if (!lastId) galleryScroll = window.scrollY;
+    $("browse").hidden = true; $("detail").hidden = false;
+    showDetail(p);
+    if (navigate) { $("detail").querySelector("h1").focus({preventScroll:true}); window.scrollTo(0,0); }
+    document.title = p.name + " · Palette Library";
+  } else {
+    $("detail").hidden = true; $("browse").hidden = false;
+    document.title = "Palette gallery";
+    if (lastId && navigate) {
+      const prior = [...$("cards").querySelectorAll("a")].find(a => a.dataset.id === lastId);
+      (prior || $("browse").querySelector("h1")).focus({preventScroll:true});
+      window.scrollTo(0,galleryScroll);
+    }
+    if (id && state.source) toast("Palette unavailable in this folder");
+  }
+  lastId = p?.id;
+}
+const objectURL = file => {
+  const url = URL.createObjectURL(file);
+  state.urls.push(url);
+  return url;
+};
+async function optional(get) {
+  try { return await get(); } catch(e) { if (e.name === "NotFoundError") return null; throw e; }
+}
+async function readDirectory(root) {
+  const parent = await optional(() => root.getDirectoryHandle("palettes")) || root;
+  const data = {palettes:[],warnings:[]};
+  for await (const folder of parent.values()) {
+    if (folder.kind !== "directory") continue;
+    try {
+      const tokenFile = await optional(() => folder.getFileHandle("tokens.json"));
+      if (!tokenFile) continue;
+      const tokens = JSON.parse((await (await tokenFile.getFile()).text()).replace(/^\uFEFF/, ""));
+      const examples = [];
+      const dir = await optional(() => folder.getDirectoryHandle("examples"));
+      if (dir) for await (const image of dir.values()) {
+        if (image.kind === "file" && imageFile.test(image.name))
+          examples.push({name:image.name,url:objectURL(await image.getFile())});
+      }
+      const sheet = await optional(() => folder.getFileHandle("swatches.png"));
+      data.palettes.push({id:folder.name,tokens,examples,sheet:sheet && objectURL(await sheet.getFile())});
+    } catch(e) { data.warnings.push(folder.name + ": " + e.message); }
+  }
+  return data;
+}
+async function readFiles(list) {
+  const files = new Map([...list].map(f => [f.webkitRelativePath.split("/").slice(1).join("/"), f]));
+  const data = {palettes:[],warnings:[]};
+  const prefix = [...files.keys()].some(p => p.startsWith("palettes/")) ? "palettes/" : "";
+  for (const [path,file] of files) {
+    if (!path.startsWith(prefix)) continue;
+    const parts = path.slice(prefix.length).split("/");
+    if (parts.length !== 2 || parts[1] !== "tokens.json") continue;
+    const id = parts[0], base = prefix + id + "/";
+    try {
+      const tokens = JSON.parse((await file.text()).replace(/^\uFEFF/, ""));
+      const examples = [...files].filter(([p]) => p.startsWith(base + "examples/") &&
+        !p.slice((base + "examples/").length).includes("/") && imageFile.test(p))
+        .map(([,f]) => ({name:f.name,url:objectURL(f)}));
+      const sheet = files.get(base + "swatches.png");
+      data.palettes.push({id,tokens,examples,sheet:sheet && objectURL(sheet)});
+    } catch(e) { data.warnings.push(id + ": " + e.message); }
+  }
+  return data;
+}
+function welcome() {
+  const empty = el("div","empty","Choose the folder containing your palettes to browse the live collection.");
+  empty.append(button("Choose library folder","btn",chooseFolder));
+  $("cards").replaceChildren(empty);
+}
+async function load(source, handle, list) {
+  if (state.busy) return;
+  state.busy = true;
+  $("refresh").disabled = $("open").disabled = true;
+  const previous = state.urls;
+  state.urls = [];
+  try {
+    let data;
+    if (source === "server") {
+      const response = await fetch("./catalog.json",{cache:"no-store"});
+      if (!response.ok) throw new Error("Could not read the library catalog.");
+      data = await response.json();
+    } else if (source === "directory") data = await readDirectory(handle);
+    else data = await readFiles(list);
+    state.source = source; state.handle = handle;
+    $("search").value = "";
+    state.variant = "";
+    applyCatalog(data);
+    previous.forEach(url => URL.revokeObjectURL(url));
+  } catch(e) {
+    state.urls.forEach(url => URL.revokeObjectURL(url));
+    state.urls = previous;
+    message("Library could not be loaded. " + e.message);
+    if (!state.source) welcome();
+  } finally {
+    $("refresh").disabled = $("open").disabled = false;
+    state.busy = false;
+  }
+}
+async function chooseFolder() {
+  if (!window.showDirectoryPicker) { $("files").click(); return; }
+  try {
+    const handle = await window.showDirectoryPicker({mode:"read",id:"palette-library"});
+    await load("directory",handle);
+  } catch(e) {
+    if (e.name === "AbortError") return;
+    $("files").click();
+  }
+}
+$("files").onchange = async e => {
+  if (e.target.files.length) await load("files",null,e.target.files);
+  e.target.value = "";
+};
+$("open").onclick = chooseFolder;
+$("refresh").onclick = () => state.source === "files" ? chooseFolder() : load(state.source,state.handle);
+$("search").oninput = renderCards;
+$("close").onclick = () => viewer.close();
+$("prev").onclick = () => setShot(shotIndex - 1);
+$("next").onclick = () => setShot(shotIndex + 1);
+viewer.onkeydown = e => {
+  if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+    e.preventDefault();
+    setShot(shotIndex + (e.key === "ArrowLeft" ? -1 : 1));
+  }
+};
+window.addEventListener("hashchange",() => route());
+if (location.protocol === "file:") welcome();
+else load("server");
+</script></body></html>
